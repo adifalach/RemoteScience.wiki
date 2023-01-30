@@ -37,6 +37,7 @@ We use S3 for 2 purposes: hosting our web page and storing result files.\
 2. Now, we would like to upload result files from our Raspberry Pi to S3, and allow downloading them via the web page.\
 ✍🏻 Open again the file you copied in step 2, and change the S3 link to your S3. Note that the code there uses awscli from the previoys step - so you need to make sure you install awscli on your Raspberry Pi and use the user you created in the previous step. In the web page - we can get the link to the file from the shadow (because the Pi updates it) and download it from S3.
 ## Step 5: Connect a Camera to Youtube for livestream
+Follow [this guide](https://www.makeuseof.com/tag/live-stream-youtube-raspberry-pi/)
 Go to Youtube, and enable Youtube live. Create a permanent URL by checking the "" checkbox.
 ✍🏻 Open again the file you copied in step 2, and change the credentials of the camera and youtube live to your creadentials. Now you can embed the URL in your web page, to display the users.
 ## Conclution
