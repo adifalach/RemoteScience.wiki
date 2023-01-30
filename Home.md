@@ -17,4 +17,22 @@ This code does a few things:
 * ✍🏻 Pass commands to the arduino, receive data and parse it - here you will need to update the parameters as well.
 * Upload the results file to S3 - leave it for now, we will come back to fix this later (see step 4).
 * Livestream the experiment to youtube live - leave it for now, we will come back to fix this later (see step 5).
-## Step 3: 
+## Step 3: Create Lambda Functions and Gateway API
+As explained in the [system architecture](https://github.com/adifalach/RemoteScience#system-architechture) section, this step allows us to create an API for updating the shadow (sending commands to the Raspberry Pi and receiving data from it in return).
+### lambda functions:
+Go to your aws account -> Lambda Console -> Create Function, name the function, choose Python 3.8 Runtime and Create.\
+✍🏻 Replace the code with the relevant python code (Shadow_Status_Check and Shadow_Update, for reference - here are [our functions]), and Deploy.\
+Our lambda functions need permissions to access the Raspberry Pi, here is how to configure it:\
+Go to your aws account -> IAM -> Role -> Create Role. For AWS service choose Lambda, In permissions policies add "AWSIoTDataAccess", fill the name and create. Next, Go to each Lambda function -> Configuration -> Permissions, and attach the role you just created.
+### shadows:
+Create a shadow for your experiment. Learn about shadows and how to do work with them [here](https://docs.aws.amazon.com/iot/latest/developerguide/iot-device-shadows.html).
+### Gateway API:
+Go to your aws account -> Amazon API Gateway -> Create API -> REST API. Choose Build, name the API, keep the defaults and Create.\
+After creating the API, create a child resource 'shadow-state' (make sure CORS is enabled), create GET and POST methods under 'shadow-state', type Lambda Function, Use proxy, same region, GET function is: Shadow_Status_Check and POST is Shadow_Update. Deploy the API.\
+Until now, we have the ability to communicate with our Raspberry Pi via aws services, and we have an API for that.
+## Step 4: Create S3
+To create a S3 bucket, go to your aws account -> S3 -> Create Bucket, give it a name and keep the defaults.\
+We use S3 for 2 purposes: hosting our web page and storing result files.\
+1. First, let's set S3 to host our web page: create a static web page for your experiment, use the links from the deployed Gateway API to send requests to the Raspberry Pi when needed. Follow [this guide](https://andela.com/insights/how-to-deploy-your-react-app-to-aws-s3/) to make S3 host the page. We used react to create the web page - if you created the page in a different way you don't need to add the deploy script, just upload your html page to S3 instead. It is important that you create an IAM user with access to S3, and add permissions for everyone to get all files from S3 - we need that for the next step.\
+2. Now, we would like to upload result files from our Raspberry Pi to S3, and allow downloading them via the web page.\
+✍🏻 Open again the file you copied in step 2, and change the S3 link to your S3. Note that the code there uses awscli from the previoys step - so you need to make sure you install awscli on your Raspberry Pi and use the user you created in the previous step. In the web page - we can get the link to the file from the shadow (because the Pi updates it) and download it from S3.
