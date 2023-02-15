@@ -2,7 +2,7 @@
 ## Overview
 Here is a step by step guide to recreate a Remote Science project.\
 Before following this guide, please read about the required [system architecture](https://github.com/adifalach/RemoteScience#system-architechture). When you create a new project for a different experiment your architecture should not change, except you will need to make a few adjustments to fit the new experiment - since the physical system and the parameters for the experiment would be different. This mainly means to update the code for the arduino (that runs the experiment), and change the parameters through the flow of the data. Along the guide, we mark with ✍🏻 steps where you need to make such changes in our code.
-### What you need to complete this guide:
+### Requirements in order to complete this guide:
 1. An experiment system for the experiment you want to conduct, with the relevant code to start and end an experiment.\
 For example, see our arduino files [here](https://github.com/adifalach/RemoteScience/tree/main/remote-science-arduino).\
 This is the connection diagram for the Arduino:
